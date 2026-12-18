@@ -1,0 +1,5 @@
+index=lab_logs EventCode=5152
+| rex "Source Address:\s+(?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| rex "Destination Port:\s+(?<dest_port>\d+)"
+| stats dc(dest_port) as ports_hit, count by src_ip
+| where ports_hit > 20
