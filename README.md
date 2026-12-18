@@ -37,6 +37,9 @@ Kali Linux (Attacker)              Windows 10 (Victim)
 | Lateral Movement | SMB Remote Execution | T1021.002 | Impacket psexec.py | [`detections/smb_lateral_movement_t1021.spl`](detections/smb_lateral_movement_t1021.spl) |
 
 Each alert runs on an hourly schedule and triggers on `results > 0`.
+![Port Scan Detection](port_scan_detection.png)
+![ssh_bruteforce_detection.png](ssh_bruteforce_detection.png) 
+![smb_lateral_movement_detection](smb_lateral_movement_detection.png)
 
 ## Dashboard
 
