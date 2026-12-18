@@ -1,0 +1,5 @@
+index=lab_logs host=desktop-fn3c98m EventCode=7045
+| rex field=_raw "Service Name:\s*(?<service_name>\S+)"
+| rex field=_raw "Service File Name:\s*(?<service_file>.+?\.exe)"
+| where len(service_name) <= 8 AND match(service_name, "^[A-Za-z]+$")
+| table _time, host, service_name, service_file
